@@ -110,11 +110,12 @@ etcd:
   encryptionSeed: ""  # ЗАПОЛНИТЕ для нового кластера, если secure: true
 
 # Инициализация узлов (ShturvalInit / nci.json)
-# Интерфейс для kube-vip VIP; образы pause/kube-vip задаются в images.*
+# Сетевой интерфейс для kube-vip VIP; образы pause/kube-vip задаются в images.*
+# По умолчанию пусто => kube-vip выбирает интерфейс по default route.
+# Укажите явно (например, ens192), если автоопределение не подходит.
 nodeInit:
   kubevip:
-    # Сетевой интерфейс на master-узле для kube-vip VIP (обычно основной интерфейс ВМ)
-    interface: "eth0"
+    interface: ""
 
 # Настройки провайдера oVirt (capov)
 capov:

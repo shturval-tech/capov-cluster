@@ -362,7 +362,7 @@ VIP interface for kube-vip (nodeInit.kubevip.interface)
 {{- define "capov-cluster.vipInterface" -}}
 {{- $ni := .Values.nodeInit | default dict -}}
 {{- $kv := $ni.kubevip | default dict -}}
-{{- $kv.interface | default "eth0" -}}
+{{- $kv.interface | default "" -}}
 {{- end -}}
 
 {{/*

@@ -15,8 +15,10 @@ spec:
       value: "true"
     - name: port
       value: "6443"
+    {{- if include "capov-cluster.vipInterface" . }}
     - name: vip_interface
       value: {{ include "capov-cluster.vipInterface" . }}
+    {{- end }}
     - name: vip_address
       value: {{ .Values.clusterAPI }}
     - name: vip_subnet

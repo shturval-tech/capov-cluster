@@ -23,8 +23,9 @@ Shturval `ClusterConfig`. По смыслу — аналог `capvs-cluster` / `
 
 > **VIP API:** на control-plane в `/etc/std/nci.json` (ShturvalInit) задаётся
 > static Pod **kube-vip** с `vip_address` = `clusterAPI`.
-> В `values` см. `nodeInit.kubevip.interface` (обычно `eth0` или `ens*` внутри
-> гостя oVirt). Если используете внешний LB, установите
+> По умолчанию `nodeInit.kubevip.interface` пустой: kube-vip выбирает интерфейс
+> по default route. При необходимости укажите его явно (обычно `eth0` или `ens*`
+> внутри гостя oVirt). Если используете внешний LB, установите
 > `useExternalKubeAPILB: true`.
 
 ## Предварительные требования
@@ -266,7 +267,8 @@ workerNodes:
 Проверьте:
 
 1. Корректность `clusterAPI` и доступность IP в нужной L2-сети.
-2. Правильность `nodeInit.kubevip.interface` (проверьте `ip -br a` на master).
+2. Если `nodeInit.kubevip.interface` задан явно — проверьте `ip -br a` на master;
+   по умолчанию интерфейс определяется автоматически.
 3. Наличие `/etc/std/nci.json` и Pod `kube-vip` на control-plane-ноде.
 4. Логи `shturvald` / `std` (должно дойти до `std node status == synched`).
 5. Если внешний LB — используйте `useExternalKubeAPILB: true`.
